@@ -37,6 +37,7 @@ class MainActivity : AppCompatActivity() {
                 // Open the dialog in edit mode
                 IssueDialogFragment.newInstance(issueId = issue.localId)
                     .show(supportFragmentManager, IssueDialogFragment.TAG)
+
             },
             onDeleteClick = { issue ->
                 viewModel.deleteIssue(issue.localId, this)

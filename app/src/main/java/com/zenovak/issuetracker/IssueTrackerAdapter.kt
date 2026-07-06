@@ -25,12 +25,13 @@ class IssueTrackerAdapter(
 
     override fun onBindViewHolder(holder: IssueViewHolder, position: Int) {
         val issue = issues[position]
-
+        holder.itemView.setOnClickListener {
+            onItemClick(issue)
+        }
         holder.title.text = issue.title
         holder.priority.text = issue.priority.name
 
-        holder.itemView.setOnClickListener { onItemClick(issue) }
-//        holder.deleteButton?.setOnClickListener { onDeleteClick(issue) }
+        holder.deleteButton?.setOnClickListener { onDeleteClick(issue) }
     }
 
     override fun getItemCount(): Int {
@@ -46,7 +47,6 @@ class IssueTrackerAdapter(
     class IssueViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val title = itemView.findViewById<TextView>(R.id.issueTitle)
         val priority = itemView.findViewById<TextView>(R.id.issuePriority)
-        // Nullable — only needed if you've added a delete icon/button to issue.xml
-//        val deleteButton = itemView.findViewById<View?>(R.id.deleteButton)
+        val deleteButton = itemView.findViewById<View?>(R.id.deleteButton)
     }
 }

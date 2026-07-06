@@ -4,4 +4,7 @@
     <string name="add_issue">Add Issue</string>
     <string name="title_hint">Issue Title</string>
     <string name="description_hint">The app exhibits...</string>
+    <string name="priority">Priority:</string>
+    <string name="status">status</string>
+    <string name="delete">delete issue</string>
 </resources>
