@@ -1,9 +1,7 @@
 package com.zenovak.issuetracker
 
 import android.app.Dialog
-import android.content.DialogInterface
 import android.os.Bundle
-import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.EditText
 import android.widget.Spinner
@@ -60,7 +58,7 @@ class IssueDialogFragment : DialogFragment() {
 
         // Edit mode: pre-fill fields
         issueId?.let { id ->
-            viewLifecycleOwner.lifecycleScope.launch {
+            lifecycleScope.launch {
                 editingIssue = viewModel.getIssueById(id)
                 editingIssue?.let {
                     titleInput.setText(it.title)
