@@ -1,7 +1,9 @@
 package com.zenovak.issuetracker
 
 import android.app.Dialog
+import android.content.DialogInterface
 import android.os.Bundle
+import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.EditText
 import android.widget.Spinner
@@ -9,6 +11,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
+import com.zenovak.issuetracker.db.entity.IssueStatus
 import com.zenovak.issuetracker.db.entity.IssueTracker
 import com.zenovak.issuetracker.db.entity.Priority
 import kotlinx.coroutines.launch
@@ -40,6 +43,7 @@ class IssueDialogFragment : DialogFragment() {
         val titleInput = view.findViewById<EditText>(R.id.title)
         val descInput = view.findViewById<EditText>(R.id.description)
         val prioritySpinner = view.findViewById<Spinner>(R.id.issuePrioritySpinner)
+        val statusSpinner = view.findViewById<Spinner>(R.id.statusSpinner)
 
         context?.let {
             ArrayAdapter(
@@ -63,7 +67,8 @@ class IssueDialogFragment : DialogFragment() {
                 editingIssue?.let {
                     titleInput.setText(it.title)
                     descInput.setText(it.description)
-                    prioritySpinner.setSelection(it.priority.ordinal)
+                    prioritySpinner.setSelection(Priority.entries.indexOf(it.priority))
+                    statusSpinner.setSelection(IssueStatus.entries.indexOf(it.status))
                 }
             }
         }
@@ -75,9 +80,10 @@ class IssueDialogFragment : DialogFragment() {
                 val title = titleInput.text.toString()
                 val description = descInput.text.toString()
                 val priority = Priority.entries[prioritySpinner.selectedItemPosition]
+                val status = IssueStatus.entries[statusSpinner.selectedItemPosition]
 
                 if (editingIssue != null) {
-                    viewModel.editIssue(editingIssue!!, title, description, priority, requireContext())
+                    viewModel.editIssue(editingIssue!!, title, description, priority, status,requireContext())
                 } else {
                     viewModel.submitIssue(title, description, priority, requireContext())
                 }

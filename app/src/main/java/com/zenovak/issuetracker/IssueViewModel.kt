@@ -3,6 +3,7 @@ package com.zenovak.issuetracker
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.zenovak.issuetracker.db.entity.IssueStatus
 import com.zenovak.issuetracker.db.entity.IssueTracker
 import com.zenovak.issuetracker.db.entity.Priority
 import kotlinx.coroutines.flow.SharingStarted
@@ -24,9 +25,9 @@ class IssueViewModel(private val repository: IssueRepository) : ViewModel() {
         }
     }
 
-    fun editIssue(existing: IssueTracker, title: String, description: String, priority: Priority, context: Context) {
+    fun editIssue(existing: IssueTracker, title: String, description: String, priority: Priority, status: IssueStatus, context: Context) {
         viewModelScope.launch {
-            repository.updateIssue(existing.copy(title = title, description = description, priority = priority))
+            repository.updateIssue(existing.copy(title = title, description = description, priority = priority, status = status))
             SyncWorker.enqueue(context)
         }
     }
