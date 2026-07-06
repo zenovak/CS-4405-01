@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">Issue Tracker</string>
+    <string name="describe_issue">describe issue</string>
+    <string name="add_issue">Add Issue</string>
+    <string name="title_hint">Issue Title</string>
+    <string name="description_hint">The app exhibits...</string>
 </resources>
